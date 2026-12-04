@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, BrickWall, Check, ChevronRight, Mail, MapPin, Menu, PaintRoller, Phone, Quote, Send, X } from 'lucide-react'
+import { supabase } from './lib/supabase.js'
 
 const BUSINESS = {
   phone: '+91 7975384300',
@@ -43,16 +44,28 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const phoneClean = form.phone.replace(/[^0-9+]/g, '')
     if (form.name.trim().length < 2) return setFeedback('Please enter your name.')
     if (!/^\+?[0-9]{10,15}$/.test(phoneClean)) return setFeedback('Please enter a valid phone number.')
     if (!form.service) return setFeedback('Please select a service.')
 
+    setFeedback('Saving your enquiry...')
+    const { error } = await supabase
+      .from('Desai Construction')
+      .insert([{ name: form.name.trim(), phone: phoneClean, service: form.service, message: form.message.trim() }])
+
+    if (error) {
+      console.error('Could not save enquiry:', error)
+      setFeedback('Could not save your enquiry. Please try again or contact us on WhatsApp.')
+      return
+    }
+
     const text = `Hello Desai Construction,\n\nName: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nMessage: ${form.message || '—'}`
     window.open(`https://wa.me/${BUSINESS.phoneWhatsApp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
-    setFeedback('Your enquiry is ready to send on WhatsApp.')
+    setFeedback('Thank you. Your enquiry has been saved.')
+    setForm({ name: '', phone: '', service: '', message: '' })
   }
 
   const whatsappHref = `https://wa.me/${BUSINESS.phoneWhatsApp}?text=${encodeURIComponent('Hello Desai Construction, I would like to make an enquiry.')}`

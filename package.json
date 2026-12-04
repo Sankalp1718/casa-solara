@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/Sankalp1718/casa-solara#readme",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
     "framer-motion": "^14.14.0",

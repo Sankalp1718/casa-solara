@@ -13,7 +13,7 @@ npx serve .
 ## Connect Supabase
 
 1. Create a Supabase project.
-2. Copy the project URL and public anon key from **Project Settings → API** into `supabase-config.js`.
+2. Add the project URL and publishable key to `.env` as `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 3. Run the SQL in `supabase-setup.sql` in the Supabase SQL Editor. It creates the reservations table and row-level security policies.
 4. In **Authentication → URL Configuration**, set the site URL and allowed redirect URLs for your local and deployed site.
 5. In **Authentication → Providers → Email**, configure email confirmation to match your preferred sign-up flow.
@@ -24,6 +24,6 @@ Reservations submitted from the search form are request records, not confirmed b
 
 ## Deploy to GitHub Pages
 
-Push this project to a GitHub repository on the `main` branch, then open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. The workflow at `.github/workflows/deploy.yml` publishes the static site after each push to `main`.
+Push this project to a GitHub repository on the `main` branch, then open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. Add `VITE_SUPABASE_URL` as a repository variable and `VITE_SUPABASE_PUBLISHABLE_KEY` as a repository secret under **Settings → Secrets and variables → Actions**. The workflow at `.github/workflows/deploy.yml` publishes the static site after each push to `main`.
 
 The Supabase URL and anon key are meant to be embedded in the public frontend; apply the database policies above and never add private credentials to the repository.
